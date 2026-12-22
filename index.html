@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Дмитрий Сывороткин — Unity / C# разработчик. Игровые системы, архитектура, WebGL и оптимизация. Коммерческий опыт и самостоятельные проекты.">
+  <title>Дмитрий Сывороткин — Unity / C# Developer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background:#101216;
+      --panel:#171a20;
+      --panel-hover:#1b2028;
+      --line:#303640;
+      --text:#edf0f5;
+      --muted:#a9b2c1;
+      --accent:#8ebaf9;
+      --accent-strong:#a6ccff;
+      --radius:16px;
+      --width:1100px;
+    }
+
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:24px; }
+    body {
+      margin:0;
+      background:var(--background);
+      color:var(--text);
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      font-size:16px;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+    }
+    a { color:var(--accent); text-decoration:none; text-underline-offset:4px; }
+    a:hover { color:var(--accent-strong); text-decoration:underline; }
+    a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:4px; }
+    .wrap { max-width:var(--width); margin:0 auto; padding:0 36px; }
+    .header { border-bottom:1px solid var(--line); }
+    .header-inner { display:flex; align-items:center; justify-content:space-between; gap:28px; min-height:78px; }
+    .brand { display:flex; flex-direction:column; line-height:1.25; color:var(--text); font-weight:700; letter-spacing:-.02em; }
+    .brand small { color:var(--muted); font-size:12px; font-weight:500; margin-top:5px; letter-spacing:0; }
+    nav { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+    nav a { font-size:14px; color:var(--muted); font-weight:500; }
+    .hero { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,.8fr); gap:56px; padding:82px 0 66px; align-items:center; }
+    .eyebrow { color:var(--accent); font-size:14px; font-weight:650; margin:0 0 14px; }
+    h1 { font-size:clamp(42px,5.4vw,70px); letter-spacing:-.055em; line-height:1.06; font-weight:740; margin:0 0 20px; }
+    .intro { font-size:18px; color:var(--muted); max-width:600px; margin:0; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:27px; }
+    .button { display:inline-flex; align-items:center; gap:8px; padding:11px 17px; border-radius:8px; font-weight:650; font-size:14px; border:1px solid var(--line); color:var(--text); }
+    .button.primary { background:var(--accent); border-color:var(--accent); color:#101827; }
+    .button:hover { background:var(--panel-hover); text-decoration:none; }
+    .button.primary:hover { color:#101827; background:var(--accent-strong); }
+    .fact-panel { padding:8px 0 8px 30px; border-left:1px solid var(--line); }
+    .fact { display:block; font-size:29px; font-weight:700; letter-spacing:-.04em; line-height:1.18; }
+    .fact-label { color:var(--muted); font-size:14px; margin-top:6px; }
+    .fact-panel div+div { margin-top:25px; padding-top:25px; border-top:1px solid var(--line); }
+    section { padding:42px 0 46px; border-top:1px solid var(--line); }
+    .section-heading { margin:0 0 24px; font-size:29px; line-height:1.2; letter-spacing:-.035em; }
+    .card { border:1px solid var(--line); background:var(--panel); border-radius:var(--radius); padding:25px; }
+    h3 { font-size:22px; line-height:1.3; letter-spacing:-.025em; margin:0; }
+    .subtitle { color:var(--muted); font-size:14px; margin:6px 0 0; }
+    .commercial { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:28px; }
+    .commercial p { margin:14px 0; }
+    .metric { padding:22px; border-radius:11px; background:#141a23; border:1px solid #2c4260; align-self:start; }
+    .metric strong { display:block; font-size:36px; line-height:1.1; color:var(--accent-strong); letter-spacing:-.045em; }
+    .metric p { font-size:14px; margin:10px 0 0; color:var(--muted); }
+    ul.details { margin:16px 0 0; padding-left:19px; color:var(--muted); font-size:15px; }
+    ul.details li+li { margin-top:7px; }
+    ul.details li::marker { color:var(--accent); }
+    .projects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .projects article { display:flex; flex-direction:column; align-items:flex-start; }
+    .project-main { min-height:100%; }
+    .project-top { display:flex; align-items:baseline; flex-wrap:wrap; gap:10px; }
+    .status { font-size:12px; color:#b5c8dc; font-weight:600; }
+    .project-desc { margin:13px 0 0; color:var(--muted); font-size:15px; }
+    .tags { display:flex; flex-wrap:wrap; gap:7px; margin:18px 0 0; }
+    .tag { border:1px solid #373e49; color:#c3ccd9; background:#20242b; border-radius:6px; padding:3px 8px; font-size:12px; }
+    .project-link { margin-top:19px; padding-top:15px; border-top:1px solid var(--line); width:100%; font-size:14px; font-weight:650; }
+    .skills { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .skills h3 { font-size:17px; }
+    .skills p { color:var(--muted); margin:9px 0 0; font-size:15px; }
+    .education { color:var(--muted); font-size:14px; margin:21px 0 0; }
+    .footer { padding:30px 0 48px; color:var(--muted); border-top:1px solid var(--line); }
+    .footer-row { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    @media (max-width:760px) {
+      .wrap { padding:0 22px; }
+      .header-inner { padding:20px 0; gap:14px; flex-direction:column; align-items:flex-start; }
+      nav { gap:16px; }
+      .hero { grid-template-columns:1fr; gap:29px; padding:48px 0 40px; }
+      .fact-panel { display:grid; grid-template-columns:1fr 1fr; padding:20px 0 0; border-left:0; border-top:1px solid var(--line); gap:18px; }
+      .fact-panel div+div { margin:0; padding:0 0 0 17px; border-top:0; border-left:1px solid var(--line); }
+      .fact { font-size:23px; }
+      .commercial,.projects,.skills { grid-template-columns:1fr; }
+      .section-heading { font-size:25px; }
+      .card { padding:21px; }
+      .intro { font-size:17px; }
+      section { padding:32px 0 35px; }
+    }
+    @media (max-width:360px) {
+      .wrap { padding:0 16px; }
+      nav { gap:12px; }
+      h1 { font-size:38px; }
+      .fact { font-size:20px; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home">Дмитрий Сывороткин<small>Unity / C# Developer</small></a>
+      <nav aria-label="Основная навигация">
+        <a href="#experience">Опыт</a>
+        <a href="#projects">Проекты</a>
+        <a href="#skills">Навыки</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="home">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Unity / C# Developer · Калининград</p>
+        <h1>Игровые системы<br>и оптимизация</h1>
+        <p class="intro">Разрабатываю игры на Unity. Специализируюсь на игровой логике, архитектуре игровых систем и оптимизации под WebGL, Android и Windows.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Мои проекты</a>
+          <a class="button" href="https://github.com/XPlazeX">GitHub ↗</a>
+        </div>
+      </div>
+      <aside class="fact-panel" aria-label="Опыт разработки">
+        <div><span class="fact">С 2019 года</span><div class="fact-label">Самостоятельная разработка на Unity</div></div>
+        <div><span class="fact">Около 2 лет</span><div class="fact-label">Коммерческий опыт</div></div>
+      </aside>
+    </div>
+
+    <section id="experience">
+      <h2 class="section-heading">Коммерческий опыт</h2>
+      <article class="card commercial">
+        <div>
+          <h3>Vsegon / GMD</h3>
+          <p class="subtitle">Unity Developer · WebGL / Яндекс Игры</p>
+          <p>Адаптация, развитие и поддержка существующих Unity-игр для браузерной платформы.</p>
+          <ul class="details">
+            <li>Портирование PC- и мобильных проектов на WebGL.</li>
+            <li>Addressables, динамическая загрузка контента и оптимизация размеров сборок.</li>
+            <li>Профилирование памяти и производительности с Unity Profiler.</li>
+            <li>Разработка игровых механик, экономики и систем прогрессии в существующей кодовой базе.</li>
+            <li>Интеграция GamePush SDK, рекламы, покупок и облачных сохранений.</li>
+          </ul>
+        </div>
+        <div class="metric">
+          <strong>до 20 000</strong>
+          <p>Игроков в день в одном из поддерживаемых проектов.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-heading">Избранные проекты</h2>
+      <div class="projects">
+        <article class="card">
+          <div class="project-top"><h3>SOLSTOKE</h3><span class="status">В разработке</span></div>
+          <p class="project-desc">Переосмысление Eternity Space 2 с акцентом на расширяемость игровой архитектуры.</p>
+          <ul class="details">
+            <li>Модульные игровые механики и событийное взаимодействие компонентов.</li>
+            <li>Наследуемые метки для отслеживания происхождения игровых эффектов.</li>
+            <li>Object Pooling и взаимодействие игровых модификаторов.</li>
+          </ul>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Mobile</span></div>
+        </article>
+        <article class="card">
+          <div class="project-top"><h3>Eternity Space 2</h3><span class="status">Опубликован</span></div>
+          <p class="project-desc">Самостоятельно разработанный мобильный космический шутер. Разработка приостановлена.</p>
+          <ul class="details">
+            <li>Модульная система кораблей и оружия.</li>
+            <li>Взвешенная генерация противников и генерация окружения.</li>
+            <li>Сохранения, прогрессия, диалоговая система и интерфейс.</li>
+          </ul>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Android</span></div>
+          <div class="project-link"><a href="https://github.com/XPlazeX/Eternity-Space-2">Репозиторий ↗</a></div>
+        </article>
+        <article class="card">
+          <h3>Eternity Dialoguer</h3>
+          <p class="project-desc">Редактор диалогов для Eternity Space 2.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">Developer Tools</span></div>
+          <div class="project-link"><a href="https://github.com/XPlazeX/Eternity-Dialoguer">Репозиторий ↗</a></div>
+        </article>
+        <article class="card">
+          <h3>Desktop Idle</h3>
+          <p class="project-desc">Небольшой Windows-проект с прозрачным игровым окном.</p>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">Windows</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-heading">Технические навыки</h2>
+      <div class="skills">
+        <article class="card"><h3>Разработка</h3><p>Unity, C#, игровая логика, ScriptableObjects, событийное взаимодействие компонентов, модульная архитектура.</p></article>
+        <article class="card"><h3>Оптимизация</h3><p>Addressables, Unity Profiler, Object Pooling, оптимизация памяти и размера WebGL-сборок.</p></article>
+        <article class="card"><h3>Платформы и инструменты</h3><p>WebGL, Android, Windows, Git, GamePush SDK.</p></article>
+      </div>
+      <p class="education"><strong>Образование:</strong> СПО, Западный филиал РАНХиГС — «Информационные системы и программирование».</p>
+    </section>
+
+    <section id="contacts">
+      <h2 class="section-heading">Контакты</h2>
+      <p class="intro">Открыт к позициям Unity-разработчика в игровой индустрии и смежных направлениях: тренажёры, симуляторы и интерактивные приложения.</p>
+      <div class="actions"><a class="button" href="https://github.com/XPlazeX">GitHub / XPlazeX ↗</a></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-row"><span>Дмитрий Сывороткин</span><a href="#home">К началу ↑</a></div></footer>
+</body>
+</html>
