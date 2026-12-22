@@ -103,6 +103,57 @@
       h1 { font-size:38px; }
       .fact { font-size:20px; }
     }
+
+    /* Media previews: videos are requested only after the visitor opens them. */
+    .commercial { grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:26px; }
+    .metric { padding:18px 20px; }
+    .metric + .metric { margin-top:10px; }
+    .metric strong { font-size:clamp(26px,3vw,34px); }
+    .metric p { margin:5px 0 0; }
+    .metric-note { font-size:12px; color:var(--muted); line-height:1.55; margin:10px 0 0!important; }
+    .project-period { display:block; margin-top:17px; color:var(--accent); font-size:14px; font-weight:650; }
+    .projects article { min-width:0; }
+    .project-top { margin-bottom:2px; }
+    .project-media { width:100%; margin-top:20px; }
+    .gallery { display:grid; grid-template-columns:repeat(var(--count),minmax(0,1fr)); gap:7px; }
+    .media-thumb { display:block; min-width:0; overflow:hidden; background:#0b0e13; border:1px solid var(--line); border-radius:8px; position:relative; }
+    .media-thumb:hover { border-color:var(--accent); }
+    .gallery.portrait .media-thumb { aspect-ratio:9/20; }
+    .gallery.square .media-thumb { aspect-ratio:1/1; }
+    .media-thumb img { display:block; width:100%; height:100%; object-fit:contain; }
+    .gallery.single .media-thumb { aspect-ratio:1334/489; }
+    .media-caption { font-size:12px; color:var(--muted); margin:7px 0 0; }
+    .video-action { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; color:var(--text); font-size:13px; font-weight:650; background:#20252d; }
+    .video-action:hover { border-color:var(--accent); text-decoration:none; }
+    .video-duration { color:var(--muted); font-weight:500; white-space:nowrap; }
+    .video-preview { aspect-ratio:1720/720; }
+    .video-preview img { object-fit:contain; }
+    .play-indicator { display:grid; place-items:center; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:51px; height:51px; background:rgba(16,18,22,.86); border:1px solid #a6ccff; color:var(--accent-strong); border-radius:50%; font-size:20px; }
+    .project-links { display:flex; flex-wrap:wrap; gap:12px 20px; margin-top:auto; padding-top:19px; width:100%; font-size:14px; font-weight:650; }
+    .wide-project { grid-column:1/-1; display:grid!important; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:28px; align-items:center!important; }
+    .wide-project .project-media { margin-top:0; }
+    .contacts { display:flex; flex-wrap:wrap; gap:10px; margin-top:23px; }
+    .contacts .button { overflow-wrap:anywhere; }
+    .media-dialog { width:min(1060px,calc(100% - 24px)); max-width:none; max-height:96vh; border:1px solid var(--line); border-radius:14px; padding:14px; color:var(--text); background:var(--panel); }
+    .media-dialog::backdrop { background:rgba(4,6,9,.88); }
+    .dialog-toolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+    .dialog-title { color:var(--text); font-weight:600; font-size:14px; overflow-wrap:anywhere; }
+    .dialog-button { color:var(--text); background:var(--panel-hover); border:1px solid var(--line); border-radius:7px; padding:8px 12px; font:inherit; font-size:14px; cursor:pointer; }
+    .dialog-button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+    .dialog-button:hover { border-color:var(--accent); }
+    .dialog-content { display:flex; align-items:center; justify-content:center; background:#090c11; border-radius:8px; overflow:hidden; }
+    .dialog-content img,.dialog-content video { display:block; width:auto; height:auto; max-width:100%; max-height:calc(86vh - 70px); object-fit:contain; }
+    .dialog-bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; }
+    .dialog-counter { color:var(--muted); font-size:13px; }
+    [hidden] { display:none!important; }
+    body:has(.media-dialog[open]) { overflow:hidden; }
+    @media (max-width:760px) {
+      .commercial { grid-template-columns:1fr; }
+      .gallery { gap:5px; }
+      .wide-project { grid-template-columns:1fr; gap:18px; }
+      .media-dialog { padding:10px; }
+    }
+
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
@@ -141,18 +192,31 @@
         <div>
           <h3>Vsegon / GMD</h3>
           <p class="subtitle">Unity Developer · WebGL / Яндекс Игры</p>
-          <p>Адаптация, развитие и поддержка существующих Unity-игр для браузерной платформы.</p>
+          <p>Участие в адаптации, оптимизации и сопровождении около 20 существующих Unity-проектов для браузерной платформы.</p>
           <ul class="details">
             <li>Портирование PC- и мобильных проектов на WebGL.</li>
             <li>Addressables, динамическая загрузка контента и оптимизация размеров сборок.</li>
             <li>Профилирование памяти и производительности с Unity Profiler.</li>
             <li>Разработка игровых механик, экономики и систем прогрессии в существующей кодовой базе.</li>
             <li>Интеграция GamePush SDK, рекламы, покупок и облачных сохранений.</li>
+            <li>Поддержка опубликованных продуктов и интеграция дополнительного контента.</li>
           </ul>
+          <span class="project-period">С января 2026 года — развитие и поддержка крупного 3D-шутера.</span>
         </div>
-        <div class="metric">
-          <strong>до 20 000</strong>
-          <p>Игроков в день в одном из поддерживаемых проектов.</p>
+        <div>
+          <div class="metric">
+            <strong>20 000</strong>
+            <p>Пиковый DAU</p>
+          </div>
+          <div class="metric">
+            <strong>12–14 тыс.</strong>
+            <p>Средний DAU</p>
+          </div>
+          <div class="metric">
+            <strong>≈ 14 000</strong>
+            <p>Отзывов на Яндекс Играх</p>
+          </div>
+          <p class="metric-note">Показатели аудитории одного сопровождаемого проекта по состоянию на декабрь 2026 года. DAU — количество активных пользователей за день.</p>
         </div>
       </article>
     </section>
@@ -162,13 +226,22 @@
       <div class="projects">
         <article class="card">
           <div class="project-top"><h3>SOLSTOKE</h3><span class="status">В разработке</span></div>
-          <p class="project-desc">Переосмысление Eternity Space 2 с акцентом на расширяемость игровой архитектуры.</p>
+          <p class="project-desc">Мобильный космический шутер, переосмысление Eternity Space 2 с акцентом на расширяемость игровой архитектуры.</p>
           <ul class="details">
             <li>Модульные игровые механики и событийное взаимодействие компонентов.</li>
             <li>Наследуемые метки для отслеживания происхождения игровых эффектов.</li>
             <li>Object Pooling и взаимодействие игровых модификаторов.</li>
           </ul>
-          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Mobile</span></div>
+          <div class="project-media">
+            <div class="gallery portrait" style="--count:4">
+<a class="media-thumb" href="assets/solstoke_1.jpg" data-gallery="solstoke" data-title="SOLSTOKE — игровой процесс 1" title="SOLSTOKE — игровой процесс 1 — увеличить"><img src="assets/solstoke_1.jpg" alt="SOLSTOKE — игровой процесс 1" loading="lazy" decoding="async"></a>
+<a class="media-thumb" href="assets/solstoke_2.jpg" data-gallery="solstoke" data-title="SOLSTOKE — бой с противниками" title="SOLSTOKE — бой с противниками — увеличить"><img src="assets/solstoke_2.jpg" alt="SOLSTOKE — бой с противниками" loading="lazy" decoding="async"></a>
+<a class="media-thumb" href="assets/solstoke_3.jpg" data-gallery="solstoke" data-title="SOLSTOKE — эффект оружия" title="SOLSTOKE — эффект оружия — увеличить"><img src="assets/solstoke_3.jpg" alt="SOLSTOKE — эффект оружия" loading="lazy" decoding="async"></a>
+<a class="media-thumb" href="assets/solstoke_4.jpg" data-gallery="solstoke" data-title="SOLSTOKE — игровой процесс 4" title="SOLSTOKE — игровой процесс 4 — увеличить"><img src="assets/solstoke_4.jpg" alt="SOLSTOKE — игровой процесс 4" loading="lazy" decoding="async"></a>
+</div>
+            <a class="video-action" href="assets/solstoke.mp4" data-video data-poster="assets/solstoke-poster.jpg" data-title="SOLSTOKE — видеодемонстрация"><span>▶ &nbsp; Смотреть геймплей</span><span class="video-duration">1:34</span></a>
+          </div>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Android</span></div>
         </article>
         <article class="card">
           <div class="project-top"><h3>Eternity Space 2</h3><span class="status">Опубликован</span></div>
@@ -178,19 +251,53 @@
             <li>Взвешенная генерация противников и генерация окружения.</li>
             <li>Сохранения, прогрессия, диалоговая система и интерфейс.</li>
           </ul>
+          <div class="project-media"><div class="gallery portrait" style="--count:5">
+<a class="media-thumb" href="assets/es2_1.jpg" data-gallery="es2" data-title="Eternity Space 2 — интерфейс корабля" title="Eternity Space 2 — интерфейс корабля — увеличить"><img src="assets/es2_1.jpg" alt="Eternity Space 2 — интерфейс корабля" loading="lazy" decoding="async"></a>
+<a class="media-thumb" href="assets/es2_2.jpg" data-gallery="es2" data-title="Eternity Space 2 — меню улучшений" title="Eternity Space 2 — меню улучшений — увеличить"><img src="assets/es2_2.jpg" alt="Eternity Space 2 — меню улучшений" loading="lazy" decoding="async"></a>
+<a class="media-thumb" href="assets/es2_3.jpg" data-gallery="es2" data-title="Eternity Space 2 — игровой процесс 1" title="Eternity Space 2 — игровой процесс 1 — увеличить"><img src="assets/es2_3.jpg" alt="Eternity Space 2 — игровой процесс 1" loading="lazy" decoding="async"></a>
+<a class="media-thumb" href="assets/es2_4.jpg" data-gallery="es2" data-title="Eternity Space 2 — игровой процесс 2" title="Eternity Space 2 — игровой процесс 2 — увеличить"><img src="assets/es2_4.jpg" alt="Eternity Space 2 — игровой процесс 2" loading="lazy" decoding="async"></a>
+<a class="media-thumb" href="assets/es2_5.jpg" data-gallery="es2" data-title="Eternity Space 2 — игровой процесс 3" title="Eternity Space 2 — игровой процесс 3 — увеличить"><img src="assets/es2_5.jpg" alt="Eternity Space 2 — игровой процесс 3" loading="lazy" decoding="async"></a>
+</div></div>
           <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Android</span></div>
-          <div class="project-link"><a href="https://github.com/XPlazeX/Eternity-Space-2">Репозиторий ↗</a></div>
+          <div class="project-links"><a href="https://www.rustore.ru/catalog/app/com.plazmatix.eternityspace2">RuStore ↗</a><a href="https://github.com/XPlazeX/Eternity-Space-2">Репозиторий ↗</a></div>
         </article>
         <article class="card">
-          <h3>Eternity Dialoguer</h3>
-          <p class="project-desc">Редактор диалогов для Eternity Space 2.</p>
-          <div class="tags"><span class="tag">C#</span><span class="tag">Developer Tools</span></div>
-          <div class="project-link"><a href="https://github.com/XPlazeX/Eternity-Dialoguer">Репозиторий ↗</a></div>
+          <div class="project-top"><h3>Eternity Space (PC)</h3><span class="status">Личный проект</span></div>
+          <p class="project-desc">Самостоятельный PC-проект с набором экспериментальных игровых механик.</p>
+          <div class="project-media">
+            <a class="media-thumb video-preview" href="assets/eternity-space-pc.mp4" data-video data-poster="assets/eternity-space-pc-poster.jpg" data-title="Eternity Space (PC) — видеодемонстрация" aria-label="Смотреть видео Eternity Space PC">
+              <img src="assets/eternity-space-pc-poster.jpg" alt="Кадр из демонстрации Eternity Space PC" loading="lazy" decoding="async">
+              <span class="play-indicator" aria-hidden="true">▶</span>
+            </a>
+            <p class="media-caption">Видеодемонстрация · 2:08</p>
+          </div>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Windows</span></div>
         </article>
         <article class="card">
-          <h3>Desktop Idle</h3>
-          <p class="project-desc">Небольшой Windows-проект с прозрачным игровым окном.</p>
-          <div class="tags"><span class="tag">Unity</span><span class="tag">Windows</span></div>
+          <div class="project-top"><h3>BEC</h3><span class="status">Desktop Idle</span></div>
+          <p class="project-desc">Небольшой Windows-проект с прозрачным игровым окном и адаптацией визуального оформления под разный фон рабочего стола.</p>
+          <div class="project-media">
+            <div class="gallery square" style="--count:3">
+<a class="media-thumb" href="assets/bec_1.png" data-gallery="bec" data-title="BEC — фиолетовый фон" title="BEC — фиолетовый фон — увеличить"><img src="assets/bec_1.png" alt="BEC — фиолетовый фон" loading="lazy" decoding="async"></a>
+<a class="media-thumb" href="assets/bec_2.png" data-gallery="bec" data-title="BEC — светлый фон" title="BEC — светлый фон — увеличить"><img src="assets/bec_2.png" alt="BEC — светлый фон" loading="lazy" decoding="async"></a>
+<a class="media-thumb" href="assets/bec_3.png" data-gallery="bec" data-title="BEC — тёмный фон" title="BEC — тёмный фон — увеличить"><img src="assets/bec_3.png" alt="BEC — тёмный фон" loading="lazy" decoding="async"></a>
+</div>
+          </div>
+          <a class="video-action" style="width:100%" href="assets/bec.mp4" data-video data-poster="assets/bec-poster.jpg" data-title="BEC — видеодемонстрация"><span>▶ &nbsp; Смотреть демонстрацию</span><span class="video-duration">0:43</span></a>
+          <div class="tags"><span class="tag">Unity</span><span class="tag">Windows</span><span class="tag">Прозрачное окно</span></div>
+        </article>
+        <article class="card wide-project">
+          <div>
+            <h3>Eternity Dialoguer</h3>
+            <p class="project-desc">Редактор диалогов для Eternity Space 2 — самостоятельный инструмент для работы с диалоговой системой проекта.</p>
+            <div class="tags"><span class="tag">C#</span><span class="tag">Developer Tools</span></div>
+            <div class="project-links"><a href="https://github.com/XPlazeX/Eternity-Dialoguer">Репозиторий ↗</a></div>
+          </div>
+          <div class="project-media">
+            <div class="gallery single" style="--count:1">
+              <a class="media-thumb" href="assets/ed.png" data-gallery="dialoguer" data-title="Eternity Dialoguer — интерфейс редактора" title="Увеличить скриншот"><img src="assets/ed.png" alt="Интерфейс редактора диалогов Eternity Dialoguer" loading="lazy" decoding="async"></a>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -208,9 +315,103 @@
     <section id="contacts">
       <h2 class="section-heading">Контакты</h2>
       <p class="intro">Открыт к позициям Unity-разработчика в игровой индустрии и смежных направлениях: тренажёры, симуляторы и интерактивные приложения.</p>
-      <div class="actions"><a class="button" href="https://github.com/XPlazeX">GitHub / XPlazeX ↗</a></div>
+      <div class="contacts">
+        <a class="button primary" href="mailto:xplazex@yandex.ru">xplazex@yandex.ru</a>
+        <a class="button" href="https://t.me/XPlazeX">Telegram · @XPlazeX</a>
+        <a class="button" href="tel:+79218511259">+7 (921) 851-12-59</a>
+        <a class="button" href="https://github.com/XPlazeX">GitHub / XPlazeX ↗</a>
+      </div>
     </section>
   </main>
   <footer class="footer"><div class="wrap footer-row"><span>Дмитрий Сывороткин</span><a href="#home">К началу ↑</a></div></footer>
+  <dialog class="media-dialog" id="media-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-toolbar">
+      <span class="dialog-title" id="dialog-title"></span>
+      <button class="dialog-button" type="button" id="dialog-close" aria-label="Закрыть просмотр">Закрыть ×</button>
+    </div>
+    <div class="dialog-content">
+      <img id="dialog-image" alt="" hidden>
+      <video id="dialog-video" controls playsinline preload="none" hidden></video>
+    </div>
+    <div class="dialog-bottom" id="dialog-navigation" hidden>
+      <button class="dialog-button" type="button" id="dialog-prev" aria-label="Предыдущий скриншот">← Назад</button>
+      <span class="dialog-counter" id="dialog-counter" aria-live="polite"></span>
+      <button class="dialog-button" type="button" id="dialog-next" aria-label="Следующий скриншот">Вперёд →</button>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const dialog = document.getElementById('media-dialog');
+      if (typeof dialog.showModal !== 'function') return;
+      const title = document.getElementById('dialog-title');
+      const img = document.getElementById('dialog-image');
+      const video = document.getElementById('dialog-video');
+      const navigation = document.getElementById('dialog-navigation');
+      const counter = document.getElementById('dialog-counter');
+      const close = document.getElementById('dialog-close');
+      let group = [], index = 0, trigger = null;
+      function stopVideo() {
+        video.pause();
+        video.removeAttribute('src');
+        video.removeAttribute('poster');
+        video.load();
+        video.hidden = true;
+      }
+      function showImage(i) {
+        index = (i + group.length) % group.length;
+        const item = group[index];
+        stopVideo();
+        title.textContent = item.dataset.title;
+        img.src = item.href;
+        img.alt = item.dataset.title;
+        img.hidden = false;
+        navigation.hidden = group.length < 2;
+        counter.textContent = (index + 1) + ' / ' + group.length;
+      }
+      document.querySelectorAll('a[data-gallery],a[data-video]').forEach(item => {
+        item.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          event.preventDefault();
+          trigger = item;
+          if (item.hasAttribute('data-video')) {
+            group = [];
+            img.hidden = true;
+            img.removeAttribute('src');
+            navigation.hidden = true;
+            title.textContent = item.dataset.title;
+            video.poster = item.dataset.poster;
+            video.src = item.href;
+            video.hidden = false;
+          } else {
+            group = Array.from(document.querySelectorAll('a[data-gallery]')).filter(a => a.dataset.gallery === item.dataset.gallery);
+            showImage(group.indexOf(item));
+          }
+          dialog.showModal();
+          close.focus();
+        });
+      });
+      close.addEventListener('click', () => dialog.close());
+      document.getElementById('dialog-prev').addEventListener('click', () => showImage(index - 1));
+      document.getElementById('dialog-next').addEventListener('click', () => showImage(index + 1));
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) {
+          const r = dialog.getBoundingClientRect();
+          if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+        }
+      });
+      dialog.addEventListener('keydown', event => {
+        if (group.length > 1 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+          event.preventDefault();
+          showImage(index + (event.key === 'ArrowRight' ? 1 : -1));
+        }
+      });
+      dialog.addEventListener('close', () => {
+        stopVideo();
+        img.removeAttribute('src');
+        img.hidden = true;
+        if (trigger) trigger.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
